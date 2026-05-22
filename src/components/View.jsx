@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import axios from "axios"
 import html2pdf from "html2pdf.js"
-const BASE_URL= import.meta.env.VITE_API_URL;
+const BASE_URL = import.meta.env.VITE_API_URL;
 
 function View() {
 
@@ -9,7 +9,7 @@ function View() {
   const [data, setdata] = useState('')
 
   const [res, setres] = useState()
-    const [Loading, setLoading] = useState(false)
+  const [Loading, setLoading] = useState(false)
 
 
   const pdfdomload = () => {
@@ -32,23 +32,23 @@ function View() {
     setLoading(true)
 
     try {
-       const result = await axios.get(`${BASE_URL}/api/invoice/Recive`, {params:{data}})
-    const massage = result.data
-    console.log(massage)
-    if (massage == 'invoice is not found.') {
-      alert(result.data)
-       setdata('')
-    } else {
-      setres(result.data)
-      alert("sucessfully..")
-       setdata('')
-    }
+      const result = await axios.get(`${BASE_URL}/api/invoice/Recive`, { params: { data } })
+      const massage = result.data
+      console.log(massage)
+      if (massage == 'invoice is not found.') {
+        alert(result.data)
+        setdata('')
+      } else {
+        setres(result.data)
+        alert("sucessfully..")
+        setdata('')
+      }
     } catch (error) {
-      console.log("somthing wrong..",error)
+      console.log("somthing wrong..", error)
     } finally {
       setLoading(false)
     }
-   
+
 
   }
 
@@ -78,20 +78,20 @@ function View() {
               disabled={Loading}
               className='bg-green-700 w-20 hover:bg-green-600 shadow-xl h-11 mt-2 rounded-md flex items-center  justify-center text-white font-semibold text-sm'>
               {Loading && (
-                    <div className='fixed inset-0 bg-black/40 flex items-center justify-center z-50'>
+                <div className='fixed inset-0 bg-black/40 flex items-center justify-center z-50'>
 
-                      <div className='w-14 h-14 border-4 border-white border-t-transparent rounded-full animate-spin'></div>
+                  <div className='w-14 h-14 border-4 border-white border-t-transparent rounded-full animate-spin'></div>
 
-                    </div>
+                </div>
 
-                  )}
+              )}
               Find</button>
           </div>
 
         </div>
 
 
-        <div id='yourinvoice' style={{ width: "794px", Height: "1123px", overflow: "hidden", margin: "auto", padding: "30px", fontFamily: "Arial", boxSizing: "border-box" }} className='w-198 text[10px]  bg-white h-280 p-4 shadow-lg flex flex-col md:text-md mt-3'>
+        {res && (<div id='yourinvoice' style={{ width: "794px", Height: "1123px", overflow: "hidden", margin: "auto", padding: "30px", fontFamily: "Arial", boxSizing: "border-box" }} className='w-198 text[10px]  bg-white h-280 p-4 shadow-lg flex flex-col md:text-md mt-3'>
 
 
           <div className='w-full h-auto flex flex-col items-center justify-center mb-6'>
@@ -217,14 +217,16 @@ function View() {
           </div>
 
 
+          
 
 
 
+        </div>)}
 
-        </div>
-        <button
-          onClick={pdfdomload}
-          className='bg-green-700 w-30 hover:bg-green-600 shadow-xl h-11 mt-10 mb-10 rounded-md flex items-center  justify-center text-white font-semibold text-sm'>Domload</button>
+       {res && ( <button
+            onClick={pdfdomload}
+            className='bg-green-700 w-30 hover:bg-green-600 shadow-xl h-11 mt-10 mb-10 rounded-md flex items-center  justify-center text-white font-semibold text-sm'>Domload</button>)}
+
 
       </section>
 

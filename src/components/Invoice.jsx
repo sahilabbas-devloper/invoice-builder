@@ -75,7 +75,7 @@ function Invoice() {
       <section className='w-full min-h-screen  max-w-full h-full flex flex-col  items-center'>
         <div className='w-full  p-12 flex flex-col mt-10 overflow-x-auto pr-12 justify-center items-center gap-15 '>
 
-          <div id='invoice' style={{ width: "794px", Height: "1123px", overflow: "hidden", margin: "auto", padding: "30px", fontFamily: "Arial", boxSizing: "border-box" }} className='w-198 text[10px]  bg-white h-280 p-4 shadow-lg flex flex-col md:text-md mt-3'>
+      <div id='invoice' style={{ width: "794px", Height: "1123px", overflow: "hidden", margin: "auto", padding: "30px", fontFamily: "Arial", boxSizing: "border-box" }} className='w-198 text[10px]  bg-white h-280 p-4 shadow-lg flex flex-col md:text-md mt-3'>
 
 
             <div className='w-full h-auto flex flex-col items-center justify-center mb-6'>
@@ -85,7 +85,7 @@ function Invoice() {
 
             <div className='flex items-center gap-110 max-w-full mb-15 '>
               <div className='text-sm w-full '>
-                <img className='max-w-30  mix-blend-darken h-auto' src="/logo.png" alt="logo" />
+                <img className='max-w-20  mix-blend-darken h-auto' src={billdata.Preview} alt="logo" />
               </div>
               <div className='text-[12px] w-full'>
                 <h1 className='text-2xl font-bold'>{billdata.invoice}</h1>
